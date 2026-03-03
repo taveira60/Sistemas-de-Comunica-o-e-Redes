@@ -1,0 +1,732 @@
+\documentclass{llncs}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+% Comentar para not MAC Users \usepackage[applemac]{inputenc}
+
+\usepackage{a4}
+%\usepackage[margin=3cm,nohead]{geometry}
+\usepackage{epstopdf}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{amsmath}
+\graphicspath{ {./conas/} }
+%\renewcommand{\baselinestretch}{1.5}
+
+\begin{document}
+\mainmatter
+\title{SCR-TP2-G08}
+
+\titlerunning{Paper Title}
+
+\author{João Taveira \and Gonçalo Soares \and Miguel Gonçalves}
+
+\authorrunning{Autor1 \and Autor2 \and Autor3}
+
+\institute{ University of Minho, Department of  Informatics, 4710-057 Braga,
+Portugal\\
+e-mail: \{a108559,a108393,a108478\}@alunos.uminho.pt }
+
+\date{}
+\maketitle
+\bibliographystyle{splncs}
+
+
+
+\section{Introdução}
+Neste relatório será então referido as respostas às perguntas que nos foram
+feitas no guião que nos foi dado no TP2. Temos como objetivo com estas perguntas
+e repostas aumentar o nosso conhecimento sobre a área nelas abordadas.
+ 
+
+\section{Perguntas e Respostas}
+
+\section{Captura de tráfego IP}
+1. Para verificar o comportamento do traceroute, im\-ple\-men\-te no CORE a
+to\-po\-lo\-gi\-a a\-pre\-sen\-ta\-da na Fig\ref{fig:1}. Atribua às redes com
+hosts os endereços 193.<nº turno>.<nº grupo+N>.X/24, com N=0,1,2,3. Em X,
+mantenha o valor atribuído automaticamente pelo CORE. Nas restantes redes use os
+endereços atribuídos pelo CORE. Escolha um host e chame-lhe PC1. Atribua o nome
+PC2 ao host diametralmente oposto ao PC1. Coloque esses nomes nos respetivos
+hosts da topologia e arranque a rede. Active o Wireshark no host PC1. Recorde
+que no CORE poderá não haver conectividade IP imediata entre os hosts até que o
+anúncio das rotas estabilize.\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{image.png}
+    \caption{Pacotes enviados pelo traceroute}
+    \label{fig:1}
+\end{figure}
+a) Numa shell do PC1, execute o comando traceroute para o endereço IP do PC2.
+Execute-o com a opção -I e depois sem esta opção. Registe e analise o tráfego
+enviado e recebido pelo PC1 decorrente do traceroute, em ambos os casos. Comente
+as diferenças observadas.\\
+R.: Como é possível observar na primeira é possível ver que foi utilizado o
+traceroute sem a opção -I, podemos observar na Fig\ref{fig:1} que o mesmo
+utiliza pacotes do tipo \textit{udp} enquanto o trace route -I usa pacotes do
+tipo \textit{ICMP} como é possível ver na Fig\ref{fig:2}.\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{image2.png}
+    \caption{Pacotes enviados pelo traceroute -I}
+    \label{fig:2}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{image3.png}
+    \caption{\textit{traceroute -t 3 10.0.4.20} e \textit{traceroute -t 4
+    10.0.4.20}}
+    \label{fig:3}
+\end{figure}
+
+b) Qual deve ser o valor inicial mínimo do campo TTL para alcançar o PC2?
+Verifique na prática que a sua resposta está correta.\\
+R.: Para sabermos o TTL temos de contar o número de saltos que o pc faz para
+chegar ao pc2 este precisa de passar por dois routers até chegar ao pc2 fazendo
+assim com que sejam um total de 4 saltos. Podemos observar, ao executar o
+comando \textit{traceroute -t 3 10.0.4.20}, que não conseguimos alcançar o
+destino pretendido, no entanto se efetuarmos \textit{traceroute -t 4 10.0.4.20}
+obtemos o resultado pretendido. Fig\ref{fig:3}\\
+c) Com base na informação obtida pelo traceroute -I, responda: \\
+i) Quais são os routers percorridos pelos pedidos gerados pelo traceroute?\\
+R.: Pelo traceroute -I é possível observar que a passagem pelo router 10.0.0.1,
+depois pelo 10.0.3.2, depois pelo 10.0.10.2, e por fim ao 10.0.4.20.
+Fig\ref{fig:4} 
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.8]{1.png}
+    \caption{Consola do comando traceroute -I}
+    \label{fig:4}
+\end{figure}
+\\
+ii)As rotas seguidas pelos pacotes de pedido e resposta são iguais, mas em
+sentidos contrários? Justifique. (Sugestão: no PC2, faça traceroute para o PC1 e
+identifique os routers percorridos).\\
+R.: Comparando com o traceroute do pc1 para pc2 apresentados na Fig.\ref{fig:4}
+e Fig.\ref{fig:5} os saltos 1,2,3 diferem, possivelmente devida a uma
+configuração de roteamento dinâmica ou a uma política de balanceamento de carga
+na rede, onde diferentes rotas são escolhidas para otimizar o tráfego. Portanto,
+a resposta é que as rotas não são iguais nos dois sentidos, pois passam por
+diferentes routers intermediários.
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.8]{2.png}
+    \caption{Consola do comando traceroute}
+    \label{fig:5}
+\end{figure}
+\\
+d)Calcule o valor médio do tempo de ida-e-volta (Round-Trip Time) obtido,
+indicando de forma clara como obteve esse valor. Para melhorar a média, use seis
+probe packets, usando para tal a opção -q.\\
+R.:\begin{equation} \text{RTT médio} = \frac{0.165}{6} = 0.0275 \text{ ms}
+\end{equation}
+
+Vendo o último salto, temos: (Fig.\ref{fig:6}.)\\
+\begin{equation}
+    \text{RTT médio} = \frac{0.043 + 0.027 + 0.054 + 0.025 + 0.028 + 0.024}{6} = 0.0335 \text{ms}
+\end{equation}
+\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.5]{3.png}
+    \caption{Consola do comando traceroute -q 6}
+    \label{fig:6}
+\end{figure}
+\\
+2.Use agora o traceroute na sua máquina nativa. (N.B.: o tracert disponibilizado
+no Windows não permite mudar o tamanho das mensagens a enviar. Porém, no
+Linux/Mac, o traceroute permite indicar o tamanho do pacote ICMP através da
+linha de comando, a seguir ao host de destino - ver man traceroute. Por exemplo,
+traceroute -I router-di.uminho.pt 512). Usando o Wireshark, capture o tráfego
+gerado pelo seginte comando: traceroute -I marco.uminho.pt (Linux/Mac); tracert
+marco.uminho.pt (Windows). Pare a captura. Com base no tráfego capturado,
+identifique os pedidos ICMP Echo Request e o conjunto de mensagens devolvidas
+como resposta. Selecione a primeira mensagem ICMP capturada e centre a análise
+no nível protocolar IP (expanda o tab correspondente na janela de detalhe do
+Wireshark). Através da análise do cabeçalho IP diga:\\
+a)Qual é o endereço IP da interface ativa do seu computador?\\
+R.: 10.0.2.15/24, (da para ver pelo \textit{ip -br a})\\
+b)Qual é o valor do campo Protocolo? O que identifica?\\
+R.: Protocolo -> ICMP (1), Internet Control Message Protocol. Identifica ser um
+pacote ICMP, isto é, uma mensagem de controlo do nível 3.\\
+c)Quantos bytes tem o cabeçalho IPv4? Porque razão essa informação está presente
+no cabeçalho IP, ao contrário do cabeçalho MAC?\\
+R.: \cite{ipdatatracker} \\
+Total length: 60 bytes\\
+Header length: 20 bytes\\
+O cabeçalho ip tem campos opcionais, o que torna o tamanho deste variável, ao
+contrário da trama ethernet que tem um tamanho fixo (14 bytes).\\
+e)O datagrama IP foi fragmentado? Justifique.\\
+R.:
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{4.png}
+    \caption{Prova do tamanho total do pacote IP.}
+    \label{fig:7}
+\end{figure}
+\\
+Não, o tamanho do pacote não chegou ao tamanho máximo nem ao nível IP nem ao
+nivel MAC, pois nenhum pacote atingiu os valores máximos do protocolo IP nem do
+protocolo ethernet. (Total length: 60 bytes Fig\ref{fig:7}).\\
+Ip max -> 65,535 bytes, \\
+MAC max -> 1500 bytes.\\
+f)Ordene os pacotes capturados de acordo com o endereço IP fonte, e analise a
+sequência de tráfego ICMP gerado a partir do endereço IP atribuído à interface
+da sua máquina. Para a sequência de mensagens ICMP enviadas pelo seu computador,
+indique que campos do cabeçalho IP variam de pacote para pacote.\\
+i) Qual é o valor do campo TTL? Esse valor permanece constante para todas as
+mensagens de resposta ICMP TTL exceeded enviados ao seu host? Porquê?\\
+R.: O valor de cada mensagem de erro nos pacotes ICMP TTL exceeded é
+configurada, ou pelo sistema operativo do router, ou pelo administrador. Este é
+sempre contanste, pois este é configurado anteriormente.\\
+ii) Porque razão as mensagens de resposta ICMP TTL Exceeded são sempre enviadas
+na origem com um valor TTL relativamente alto?\\
+R.: Estas tem um valor alto com o objetivo de alcançar a maior parte dos
+destinos possíveis.\\
+h) Num browser introduza a URL https://traceroute-online.com, para aceder ao
+serviço de traceroute alojado num servidor dos E.U.A.. A partir daí faça
+traceroute para marco.uminho.pt e aguarde pelos resultados.\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{5.png}
+    \caption{Resultado do \textit{https://traceroute-online.com}}
+    \label{fig:8}
+\end{figure}
+\\
+i) Comente a rota obtida, destacando os aspetos que considera mais
+significativos.\\
+R.:    i) A rota saiu dos Estados Unidos, foi ter ao Reino Unido, Alemanha,
+Países Baixos, Lisboa, e por fim, ao recinto desportivo de Penafiel. Podemos ver
+que até ao “salto” 6, esta permanceu nos Estados Unidos, nas infraestruturas da
+Akamai, depois, esta “saltou” para o Reino Unido (até ao “salto” 11) e passou
+pelas infraestruturas da Cogent Communications. Pesquisando um pouco sobre estes
+dois nomes, vemos que ambas são grandes redes de distribuição. Neste tráfego não
+houve perda de pacotes (loss == 0,00\%), indicando assim que esta rota não está
+congestionada. A partir  do "salto" 11 esta passou para as infraestruturas da
+GEANT, nos Países Baixos. Esta é uma rede de alta velocidade, na Europa, e é
+direcionada a pesquisa e educação \cite{GEANT}, mais uma vez, não houve. A
+partir do “salto” 22, o tráfego chegou a Portugal, usando as infraestruturas da
+FCCN (Fundação para a Computação Científica Nacional), esta trata do tráfego dos
+url’s que terminal em “.pt”. Mais uma vez, não houve perda de pacotes.\\
+ii) Analisando os tempos de resposta e as perdas de pacotes, diga, justificando,
+se nessa rota há algum nó com um possível congestão de tráfego e/ou problema de
+outra natureza.\\
+R.: Os tempos de resposta entre redes dos Estados Unidos é o melhor, no entanto,
+podemos ver um aumento no tempo de resposta do nó 3 para o 4. A partir do nó 8,
+podemos ver um grande aumento no tempo de resposta, maior distância e
+possivelmente um router mais lento. Em relação ao congestionamento, a perda de
+pacotes é nula, por isso podemos dizer que não houve colisões.    
+\\
+3.Pretende-se agora analisar a fragmentação de pacotes IP. Capture com o
+Wireshark o tráfego gerado pelo comando ping <opção> SIZE marco.uminho.pt, onde
+a opção –l (Windows) ou –s (Linux, Mac) define o número de bytes enviados no
+campo de dados do pacote ICMP, e SIZE = 6300+NG, sendo NG o número do grupo
+truncado da centena (e.g., NG = 24 para os grupos G24 e G124). Observe o tráfego
+capturado.\\
+a) Localize a primeira mensagem ICMP. \\
+i) Porque é que houve necessidade de fragmentar o pacote inicial? \\
+R.:\begin{figure}
+    \centering
+    \includegraphics [scale=0.8]{6.png}
+    \caption{Mensagem ICMP}
+    \label{fig:9}
+\end{figure}
+A fragmentaçao do pacote ocorre devido ao pacote ter excedido o limite de MTU,
+neste caso é possível ver que os pacotes parecem ser grandes e então foram
+fragmentados para não excederem o limite de 1500 bytes o valor típico do MTU
+(que também é o limite do protocolo ethernet).\\
+ii) Em que equipamento da rede ocorreu essa fragmentação?\\
+R.:\begin{figure}
+    \centering
+    \includegraphics [scale=0.6]{7.png}
+    \caption{Fragmentaçoes da mensagem ICMP.}        
+    \label{fig:10}
+\end{figure}
+A fragmentaçao ocorre no equipamento de origem (o despositivo com ip 10.0.2.15).
+Este depositivo vai fragmentar o pacote e envia-lo para o destino
+(193.136.9.240). No wireshark é possível ver os fragmentos consecutivos todos
+com id de identificação, mas com offsets diferentes, mostrando assim que é um
+pacote maior e foi fragmentado.\\
+b)Imprima o primeiro fragmento do datagrama IP.\\
+i) Que informação no cabeçalho indica que o datagrama foi fragmentado? \\
+R.: No cabeçalho IP, a fragmentação é indicada nos seguintes campos: Flags:
+Quando o bit de fragmentação “MF” está ativo (=1), isso significa que ha mais
+fragmentos do neste datagrama IP\\
+ii) Que informação no cabeçalho IP indica que se trata do primeiro fragmento? \\
+R.: A informação que nos indica que se trata do primeiro fragmento é no campo
+Fragment Offset. Como este campo encontra-se a 0, podemos concluir que este
+fragmento é o primeiro do datagrama.\\
+iii) Qual é o tamanho deste fragmento?\\
+R.: Observando o campo Length no fragmento, podemos concluir que o comprimento
+total é de 1514 bytes, incluindo o cabeçalho IP e os payload. Se quisermos saber
+o tamanho efetivo desse fragmento basta apenas subtrair 20 ao número de bytes
+que se encontra no campo Length (pois o cabeçalho Ip ocupa 20 bytes).\\
+c)Imprima o segundo fragmento do datagrama IP original. Que informação do
+cabeçalho IP indica que não se trata do primeiro fragmento? Há mais fragmentos?
+O que nos permite afirmar isso?\\
+R.: Imprimindo o segundo fragmento do datagrama IP original, conseguimos
+observar que o segundo fragmento está presente na linha 15 (Fig\ref{fig:11}.), e
+podemos concluir isso devido ao facto do valor do campo Fragment Offset deste
+fragmento ser 1480. Esta informação diz-nos que este fragmento começa no byte
+1480, logo não pode ser o primeiro fragmento (se o fragmento da linha 15 fosse o
+primeiro o valor deste mesmo campo teria de ser 0). Da captura de dados feita
+pelo wireshark, podemos também concluir que há mais fragmentos, pois o campo
+intitulado de More Fragments (MF) encontra se ativado (=1), o que nos indica que
+para além deste fragmento existem outros mais, pois se não existissem este campo
+teria de estar desativado (=0).\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.2]{8.png}
+    \caption{Pacote Fragmentado.}        
+    \label{fig:11}
+\end{figure}
+\\
+É possivel ainda ver que há mais fragmentos no campo das flags onde diz ”more
+fragments”. \\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.4]{9.png}
+    \caption{Pacote Fragmentado.}        
+    \label{fig:12}
+\end{figure}
+\\
+d) Indique os campos que mudam no cabeçalho IP entre os diferentes fragmentos, e
+explique a forma como essa informação permite reconstruir o datagrama
+original.\\
+R.: Os campos que mudam no cabeçalho IP ao longo dos diferentes fragmentos são o
+campo: Flags, o campo Fragment Offset e o campo Total Length. Podemos ainda
+considerar o campo Identification, pois este é um campo que permanece o mesmo em
+todos os fragmentos do mesmo datagrama, mas muda em datagramas diferentes.\\
+Estes diferentes campos permitem reconstruir o datagrama original, pois no campo
+Identification, todos os fragmentos que possuam o mesmo valor neste campo
+pertencem ao mesmo datagrama. Quanto aos campos Flags e Fragment Offset, um
+permite indicar se o fragmento é o último, e a partir do outro conseguimos
+organizar os fragmentos na ordem correta, respetivamente. Por fim, quanto ao
+campo Total Length, informa o tamanho total de cada fragmento, permitindo ao
+recetor saber onde termina cada fragmento e começa o próximo. \\
+e)Como se deteta o último fragmento correspondente ao datagrama original?
+Estabeleça um filtro no Wireshark que permita listar o último fragmento do
+primeiro datagrama IP segmentado. (Sugestão: na caixa do display filter escreva
+ip. e vá completando a expressão com as sugestões apresentadas pelo Wireshark.
+Use os operadores ==, !, >, <, ||, \text{\&\&}).\\
+R.: Com o filtro \textit{ip.flags.mf == 0 \text{\&\&} ip.id == 0xe9fb}. O
+precedente do \text{\&\&} faz com que este seja o último fragmento do ping
+efetuado (more fragments == 0), e a segunda parte está com o identificador que
+identifica os pacotes do nosso ping. Encontramos este identificador no primeiro
+fragmento. \\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{10.png}
+    \caption{Pacote de 6308 bytes.}        
+    \label{fig:13}
+\end{figure}
+\\
+f) Identifique o equipamento onde o datagrama IP original é reconstruído a
+partir dos fragmentos. A reconstrução poderia ter ocorrido noutro equipamento
+diferente do identificado? Porquê?\\
+R.: A reconstrução é feita no destino. Isto acontece porque quando enviamos um
+pacote para a rede fragmentado, estes vários pacotes podem não ser enviados
+todos pelo mesmo caminho. Por exemplo, se tivermos numa rede como o primeiro
+exercício deste TP (Fig\ref{fig:14}), e efetuarmos um ping do lado esquerdo para
+o lado direito, alguns fragmentos podem seguir a rota do meio, outros a rota da
+esquerda, outros a rota da direita. Consequentemente, a única paragem onde é
+certa a recepção de todos os pacotes, é o destino final, sendo assim, a única
+com capacidade para recontruir o pacote inicial. Outra possível resposta é que
+ao recontruir os pacotes, estes podem alcançar um tamanho superior ao limite do
+protocolo, sendo assim, impossível a transmissão do mesmo para a rede. \\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{11.png}
+    \caption{Rede possível.}        
+    \label{fig:14}
+\end{figure}
+\\
+g)Por que razão apenas o primeiro fragmento de cada pacote é identificado como
+sendo um pacote ICMP?\\
+R.: Apenas o primeiro fragmento é identificado como ICMP porque é o único que
+carrega o cabeçalho completo necessário para essa identificação. Os outros
+fragmentos são tratados simplesmente como partes de um datagrama IP, sem as
+informações necessárias para serem identificados como ICMP até ser tudo
+reconstruído no seu destino.\\
+h) Sabendo que a opção -f (Windows), -M do (Linux) ou –D (Mac) ativa a flag
+“Don’t Fragment” (DF) no cabeçalho do IPv4, usando ping <opção DF> <opção
+pkt\_size> SIZE marco.uminho.pt, (opção pkt\_size = --l (Windows) ou --s (Linux,
+Mac)) (e.g., no Linux: ping --M do --s SIZE marco.uminho.pt), determine o valor
+máximo de SIZE sem que ocorra fragmentação do pacote? Justifique o valor obtido,
+relacionando-o com o MTU (Maximum Transmission Unit) da rede.\\
+R.: Fazendo o comando \texttt{ping -M do -s 6308 marco.uminho.pt}, deparamo-nos
+com uma mensagem \textit{ping: local error: message too long, mtu=1500}. Ou
+seja, o valor máximo de bytes transmitidos num pacote é de 1500 bytes (como já
+tínhamos visto anteriormente em algumas perguntas deste TP). Para calcularmos a
+SIZE máxima é muito simples, sabemos que o tamanho do cabeçalho do protocolo IP
+é de 20 bytes, e com uma pesquisa rápida \cite{ICMPHEADER} sabemos também que o
+tamanho do cabeçalho do protocolo ICMP é de 8 bytes. Ficamos com um payload de
+1500 - (20+8) = 1472 bytes. Ou seja, a SIZE máxima que podemos enviar sem que
+haja fragmentação contém um payload de 1472 bytes. (confirmamos isto ao tentar
+enviar um pacote com 1473 bytes). Fig\ref{fig:15}.\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{12.png}
+    \caption{Sequência de comandos para a última pergunta}        
+    \label{fig:15}
+\end{figure}
+\\
+
+\section{Endereçamento e Encaminhamento IP}
+1) Atribua um conjunto de endereços IP válidos (públicos) aos di\-ver\-sos
+sis\-te\-mas da GEO, de\-ven\-do o seu nº de grupo estar presente em pelo menos
+um octeto da componente de rede. Use máscaras (prefixos) de rede que respeitem a
+divisão clássica de endereçamento por classes (ver a tabela em anexo). \\
+a. Apresente uma imagem com o esquema de endereçamento usado na rede da GEO.\\
+R.: Fig\ref{fig:16}
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.18]{a1.png}
+    \caption{Imagem com o esquema de endereçamento usado.}
+    \label{fig:16}
+\end{figure}
+\\
+b. Escolha um endereço IP atribuida a uma interface de rede e, recorrendo ao
+operador lógico AND, explique como a máscara de rede permite identificar as suas
+componentes de rede e de host?\\
+R.:\\
+IP: Bin: 00001010.00001000.00000001.00000001 (10.8.1.1)\\
+Máscara: Bin: 11111111.11111111.11111111.00000000 (255.255.255.0 (/24))\\
+00001010.00001000.00000001.00000001 (IP) \\
+AND \\
+11111111.11111111.11111111.00000000 (Máscara)\\
+--------------------------------------------------------------------------- \\
+00001010.00001000.00000001.00000000 (Resultado)\\
+A máscara de rede permite determinar as componentes de rede e host aplicando uma
+operação lógica AND entre o endereço IP e a máscara.
+\begin{enumerate}
+    \item Parte de Rede: Determinada pelos bits 1 na máscara (ex.: 10.8.1.0)
+    \item Parte de Host: Determinada pelos bits 0 na máscara (ex.: .1 no host
+    10.8.1.1). Quanto menor for o número de bits usados na máscara, mais hosts
+    conseguimos representar 
+    \item número de hosts = $2^{(\text{número de zeros})} - 2$ (não conseguimos
+    para representar um host com tudo 0’s (unknown) ou tudo 1’s (broadcast))
+\end{enumerate}
+Isso garante que cada sub-rede seja única e que os dispositivos dentro dela
+possam ser identificados de forma específica. \\
+c. Faria sentido o CORE atribuir um endereço IP aos switches? Justifique.\\
+R.: Não pois um switch é um dispositivo que apenas opera na camada 2 do modelo
+OSI. Tem como função otimizar o tráfego e reduzir colisões, e recebe apenas
+pacotes ethernet e redereciona pacotes ethernet, ou seja, não tem um IPV4. \\
+2) Para o router RA e o servidor do departamento A, execute o comando netstat
+–rn para consultar a tabela de encaminhamento unicast (IPv4). Inclua no seu
+relatório as tabelas de encaminhamento obtidas. Se necessário, consulte o manual
+(man route) para esclarecer os detalhes sobre as tabelas de encaminhamento.\\
+i. Considere que ao router RA chega um pacote IP proveniente do host dum outro
+departamento (à sua escolha) e destinado ao servidor. Descreva detalhadamente
+como esse router encaminha o pacote usando a sua tabela de encaminhamento.\\
+R.:
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a2.png}
+    \caption{Tabela de Routing do router do departamento A.}
+    \label{fig:17}
+\end{figure}
+[Fig.\ref{fig:17}] Ao chegar um pacote doutro departamento ao Router RA, este
+irá de\-sen\-cap\-su\-lar o pacote até ao nível 3, depois este irá consultar o
+IP de destino. Vai consultar a sua tabela de routing e ver que interface
+correponde ao IP (ou a IP's) do tipo do IP destino do pacote, e irá rederecionar
+o pacote para o servidor.\\
+ii. Considere que o servidor envia um pacote de resposta ao host acima referido.
+Descreva detalhadamente como o servidor usa a sua tabela de encaminhamento para
+enviar esse pacote de dados.\\
+R.: O percurso efetuado pelo pacote é descrito pela linha amarela na imagem
+Fig.\ref{fig:18}, em relação ao servidor, este irá ver o destino do pacote, e
+consultar a sua tabela de routing, vai ter duas entradas, a para comunicar com a
+rede interna, e o default, que será o do router RA, irá encaminhar o pacote para
+o router RA, e quando este pacote chega repete este processo para a tabela de
+routing do RA.
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{iiiiiiiii.png}
+    \caption{Tabela de routing do servidor.}
+    \label{fig:18}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a3.png}
+    \caption{Caminho detalhado de envio de pacote.}
+    \label{fig:19}
+\end{figure}
+\\
+3) Diga, justificando, se na rede está a ser usado encaminhamento estático ou
+dinâmico (e.g. baseado no protocolo OSPF - Open Shortest Path First). (Sugestão:
+analise os processos que estão a correr em cada sistema (hosts, routers) usando,
+por exemplo, o comando ps -ax).\\
+R.:\begin{figure}
+    \centering
+    \includegraphics [scale=0.5]{a4.png}
+    \caption{Resultado da execução do comando \textit{ps -ax} nos routers.}
+    \label{fig:20}
+\end{figure}\\
+Consola do router da rede onde foi executado o comando “ps -ax”. (MUDAR ESTA
+DESCRIÇAO DE IMAGEM) Executando o comando ps -ax em todos os routers da rede
+(está apenas colocada uma print de um router, pois não havida de necessidade de
+colocar print dos routers todos visto que o processo correspondente está
+presente em todas elas), conseguimos observar o processo
+“/usr/local/sbin/ospfd“. Este corresponde ao serviço do protocolo OSPF (Open
+Shortest Path First), o que nos indica que os routers estão programados para
+roteamento dinâmico \\
+4)Escolha um PC da rede que esteja o mais distante possível em termos de saltos
+(hops) do servidor. Recorrendo ao comando traceroute –I, responda às seguintes
+questões:\\
+i. A rota das mensagens ICMP echo reply é a mesma, mas em sentido inverso, da
+rota das mensagens ICMP echo request trocadas entre esse PC e o servidor?
+Justifique. (Sugestão: trace a rota do servidor para o PC selecionado, e
+vice-versa).\\
+R.: Como é possível ver na Fig\ref{fig:21}, a rota não é a mesma para os dois
+sentidos. Quando um router recebe um pacote, ele desencapsula este até ao nível
+três do modelo OSI, consulta o IP de destino na tabela de routing, e encaminha o
+pacote para outro dispositivo, o que se verifica neste caso é, diferentes
+routers tem gw diferentes para os mesmos destinos, justificando assim o facto
+das rotas não serem iguais em sentido inverso.\\
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.4]{a5.png}
+    \caption{Primeira imagem traceroute do servidor para o pc, a segunda imagem traceroute do pc para o servidor }
+    \label{fig:21}
+\end{figure}
+
+ii. Em caso afirmativo à resposta anterior, altere as tabelas de encaminhamento
+dos sistemas de forma que as rotas dos pedidos e das respostas sejam diferentes.
+Em caso negativo, altere as tabelas de encaminhamento para que as rotas dos
+pedidos e das respostas sejam iguais. (Use os comandos route add e route del
+para alterar as tabelas de encaminhamento – consulte o man route). Apresente as
+tabelas de encaminhamento alteradas e os comandos usados para tal. Prove com o
+traceroute que se alcançaram as rotas pretendidas.\\
+R.: não precisa de resposta.\\
+5) Por razões administrativas, admita que a rota por defeito (0.0.0.0 ou
+default) foi retirada definitivamente da tabela de encaminhamento do servidor do
+departamento A. Use o comando route del para o efeito.\\
+a. Que implicações tem esta medida para os que acedem ao servidor?
+Justifique.\\
+R.:\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a9.png}
+    \caption{Ping falhado de outro departamento até ao departamento A.}
+    \label{fig:22}
+\end{figure}
+Como é possível ver na Fig.\ref{fig:22}, não conseguimos efetuar um ping de um
+departamento para o host 10.8.10.100 após retirar a rota do default do servidor
+(vale dizer que os pacotes chegam ao servidor (Fig.\ref{fig:23}), este apenas
+não consegue responder pois não tem maneira de contactar uma rede que não seja a
+sua sub-rede, como é possível ver na captura de pacotes pelo wireshark). No
+entanto, é possível ainda efetuar conexão com o host apenas se o dispositivo
+estiver na mesma interna (Fig.\ref{fig:24}). 
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a11.png}
+    \caption{Captura de pacotes pelo wireshark no servidor.}
+    \label{fig:23}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a10.png}
+    \caption{Ping do PC do departamento A para o servidor.}
+    \label{fig:24}
+\end{figure}
+\\
+b. Adicione as rotas estáticas necessárias para restaurar a conectividade ao
+servidor, por forma a contornar a restrição imposta na alínea anterior e dar
+acesso ao servidor apenas aos utilizadores internos da GEO, mas não aos utentes
+externos (através do router wireless RISP).\\
+i. Apresente os comandos usados e as tabelas de encaminhamento alteradas.\\
+R.: Fazendo o comando \textit{route add -net 10.8.0.0/16 dev eth0 gw 10.8.10.1},
+na tabela de routing do servidor, como todas as redes da GEO interior são do
+tipo 10.8.X.X (dado este enunciado), podemos configurar a tabela dessa forma.
+10.8.0.0/16 (sendo a máscara 255.255.0.0) e fazendo o gateway o router RA. Como
+um utilizador exterior à GEO não será do tipo 10.8.X.X, este não irá conseguir
+comunicar com o servidor (pois o servidor não tem maneira de o contactar).\\
+ii. Com o comando ping, teste a nova política de encaminhamento garantindo que o
+servidor está acessível apenas para os utilizadores internos da GEO, mas não aos
+externos.\\
+R.: Como é possível ver na Fig.\ref{fig:25}, adicionamos um dispositivo externo
+à geo e foi impossível de alcançar o servidor. Testando todos os outros
+dispositivos (não iremos por as prints para não poluir demasiado o texto),
+apenas estas se conseguem conectar ao servidor.
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a12.png}
+    \caption{Falha no ping do dispositivo externo para a rede interna.}
+    \label{fig:25}
+\end{figure} \\
+6) Apague na tabela de encaminhamento do router de cada departamento e do router
+central a entrada respeitante à rede da interface wireless do router RISP.
+Confirme que os sistemas da GEO deixaram de ter acesso à interface wireless do
+router RISP. Usando apenas rotas por defeito, altere as tabelas de
+encaminhamento desses routers de forma a tornar novamente acessível o acesso à
+Internet através da interface wireless do router RISP.\\
+i. Apresente as novas tabelas de encaminhamento e os comandos usados nas suas
+modificações.\\
+R.: Por alguma razão, os routers na nossa simulação ganham vida e, atualizam
+sozinhos as suas tabelas de routing, fazendo assim com que seja impossível
+cortar a comunicação com o router ligado à wireless LAN (como é possível ver na
+Fig.\ref{fig:26} e na Fig.\ref{fig:27}, a tabela de routing ganhou entradas sem
+serem adicionadas), no entando iremos descrever os comandos que fariamos
+estabelecer novamente a comunicação com o exterior da GEO.\\
+Na nossa simulação nenhum dos routers tem default definido, adicionamos um
+default em todos os routers onde o gateway fosse o router central (pois este tem
+uma interface conectada a todos os departamentos da GEO, racionamente é o melhor
+para definir como default), e neste router central, adicionavamos uma rota para
+o tipo 192.168.1.0/24, com o gateway a ser a interface do router RISP que esta
+conectada com a nossa GEO. 
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a13.png}
+    \caption{Tabela de routing dinâmica.}
+    \label{fig:26}
+\end{figure} 
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a14.png}
+    \caption{Tentativa através do wireshark de descobrir a razão pela qual as tabelas se atualizam.}
+    \label{fig:27}
+\end{figure} 
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\\
+\begin{itemize}
+\item{Lista de comandos para os routers sem ser o central: \textit{route add
+-net default gw <10.8.X.X> <ethx>} (ip e interface correspondente ao router
+central)}
+
+\item {Lista de comandos para o router central: \textit{route add -net
+192.168.1.0 dev eth2 gw 10.8.5.2 netmask 255.255.255.0}}
+\end{itemize}
+
+As tabelas de todos os routers (sem ser o central) ficariam sem a entrada para a
+rede 192.168.1.0/24, teriam a entrada:
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Destination} & \textbf{Gateway} & \textbf{Netmask} \\ \hline
+0.0.0.0 & 10.8.X.X & 0.0.0.0 \\ \hline
+\end{tabular}
+\caption{Entrada adicionada na tabela de encaminhamento dos routers (exceto o central).}
+\end{table}
+e a do router central ficaria com mais esta entrada:
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Destination} & \textbf{Gateway} & \textbf{Netmask} \\ \hline
+192.168.1.0 & 10.8.5.2 & 255.255.255.0 \\ \hline
+\end{tabular}
+\caption{Entrada adicionada na tabela de encaminhamento do router central.}
+\end{table}
+\\
+\\
+\\
+\\
+\\
+ii. Teste a solução verificando a conetividade entre um PC de cada departamento
+e a interface wireless do router RISP (basta usar um host por departamento).\\
+R.: Não iremos efetuar testes porque não conseguimos recriar as tabelas de
+routing na nossa simulação, no entanto, estamos confiantes que a nossa solução
+funcione.\\
+\section{Definição de Sub-redes}
+1) Considere que dispõe apenas do endereço de rede que atribuiu anteriormente ao
+departamento A para definir, por subnetting, um novo esquema de endereçamento
+para as redes de todos os departamentos da GEO. Os endereços das redes de acesso
+e central (core) mantêm-se inalteradas. Atribua endereços às interfaces das
+sub-redes, reservando pelo menos uma sub-rede para uso futuro. Assuma que todos os
+endereços das sub-redes são usáveis.\\
+a. Apresente uma imagem que mostre claramente o esquema de endereçamento de
+sub-redes adotado. Deve justificar as opções tomadas.\\
+R.: Dado que na nossa topologia anterior temos 13 gamas de IP's diferentes,
+faria sentido termos 13 sub-redes. Calculamos as sub-redes à mão, com o
+esquema feito na Fig.\ref{fig:29} (departamentos identificados na parte
+inferior). Foto da topolgia: Fig.\ref{fig:28}
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.1]{a6.png}
+    \caption{Esquema de endereçamento de sub-redes adotado.}
+    \label{fig:28}
+\end{figure}
+\\
+b. Qual a máscara de rede que usou (em formato decimal)? Quantos hosts IP pode
+interligar no máximo em cada departamento? Quantos endereços de sub-rede ficam
+disponíveis para uso futuro? Justifique.\\
+Usamos a máscara /28 (255.255.255.240, 11111111.11111111.11111111.11110000),
+pois a quantidade de sub-redes eram 4 departamentos + 9 ligações entre os
+routers, ou seja, são necessários 4 bits para representar as nossas 13 sub-redes
+($2^4 = 16$, $2^3 = 8$). A quantidade de hosts é contar o número de zeros na
+máscara e elevar dois a esse número, $2^4 - 2 = 14$ por sub-rede (os dois que
+subtraímos são os endereços onde os bits  estão todos a 1’s, ou tudo a 0’s).
+Embora só tenhamos 13 sub-redes, temos um total de números que possam ser
+representados por 4 bits (16 números), dessa forma, ficam disponíveis $16 - 13 =
+3$ endereços para representar outras sub-redes nesta topologia.\\
+c. Indique a gama de endereços IP disponíveis para cada departamento, tendo em
+atenção os endereços reservados.\\
+R.:
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.09]{a7.png}
+    \caption{Esquema usado para fazer os endereçamentos na topologia.}
+    \label{fig:29}
+\end{figure}\\
+Na imagem Fig.\ref{fig:29} podemos ver um quadro que representa em binario as
+sub-redes usadas. Sendo que na primeira linha temos endereços disponiveis do
+tipo 10.8.10.(0+1) até ao 10.8.10.(15-1) (usado na conexão entre o RA e o RB),
+na segunda do 10.8.10.(16+1) até ao 10.8.10.(31-1), e por assim em diante, para
+cada linha do quadro. Notar que para cada sub-rede temos os 14 hosts que
+mencionamos na pergunta anterior (0 até 14, 17 até 30 (etc.))\\
+d. Garanta e verifique que a conectividade IP entre os vários departamentos é
+mantida. Explique como procedeu.\\
+R.:\begin{figure}
+    \centering
+    \includegraphics [scale=0.09]{a16.png}
+    \caption{Pings efetuados do Departamento C para todos os outros departamentos.}
+    \label{fig:30}
+\end{figure}\\
+Verificamos que a conectividade é garantida efetuando pings do host
+
+10.8.10.226/28 para todos os departamentos. Concluindo assim que a partir de um
+departamento, todos são alcançaveis, também foram efetuados testes entre os
+routers, para ver se a conexão se mantinha. (Fig.\ref{fig:30})
+%\section{Simulation Scenario}
+
+\section{Conclusões}
+Em suma, neste trabalho foi possível abordar e aprender, sobre alguns dos temas
+lecionados na unidade curricular de \textit{Sistemas de Comunicações e Redes},
+mais precisamente: Captura e Trafego de Ip, Endereçamento e
+En\-ca\-mi\-nha\-men\-to IP e Definição de Sub-redes. Neste trabalho também
+aprimoramos as nossas comptências com a plataforma \textit{Core} e
+\textit{Wireshark} e, por fim, expandimos os nossos conhecimentos em relação aos
+tipos de protocolos a\-bor\-da\-dos neste TP. 
+%UNCOMMENT para a bibliografia % ficheirodebibliografia.bib
+%\bibliography{ficheirodebibliografia}
+
+%ou inserir directamente os v�rios \bibitem 
+\begin{thebibliography}{1}
+
+%     \bibitem{Zadeh65}
+% Zadeh, L.: \newblock {Fuzzy sets} (1965)
+
+% \bibitem{Nguyen99} Nguyen, H., Walker, E.: \newblock {First course in fuzzy
+% logic}. \newblock {Boca Raton: Chapman and Hall/CRC Press} (1999)
+
+\bibitem{ipdatatracker}:
+{\url{https://datatracker.ietf.org/doc/html/rfc791\#page-11}} (1981)
+
+\bibitem{GEANT}: {\url{https://pt.wikipedia.org/wiki/GEANT}} (2022)
+
+\bibitem{ICMPHEADER}:
+{\url{https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol}} (2024)
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,9 @@
+*.log
+*.aux
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.vscode
+lncs-paper.synctex(busy)

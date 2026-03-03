@@ -1,0 +1,452 @@
+\documentclass{llncs}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+% Comentar para not MAC Users
+%\usepackage[applemac]{inputenc}
+
+\usepackage{a4}
+%\usepackage[margin=3cm,nohead]{geometry}
+\usepackage{epstopdf}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{amsmath}
+\graphicspath{ {./images/} }
+%\renewcommand{\baselinestretch}{1.5}
+
+\begin{document}
+\nocite{*}
+\mainmatter
+\title{Network Security and Privacy}
+
+\titlerunning{Paper Title}
+
+\author{João Taveira \and Gonçalo Soares \and Miguel Gonçalves}
+
+%\authorrunning{Autor1 \and Autor2 \and Autor3}
+
+\institute{
+University of Minho, Department of  Informatics, 4710-057 Braga, Portugal\\
+\{a108559,a108393,a108478\}@alunos.uminho.pt
+}
+
+\date{}
+\bibliographystyle{splncs}
+
+\maketitle
+\begin{abstract}
+    É praticamente um requisito ter uma presença, quase permanente,
+    \textit{online}. Seja por motivos profissionais, por necessidade de
+    interação com serviços ou somente por recriação, grande parte da população
+    está constantemente ligada à Internet. Em qualquer dessas situações existe
+    uma exposição, também permanente, a vários tipos de ameaças as quais podem
+    ter consequências bastante devastadoras. Este artigo detalha as ameaças mais
+    comuns assim como as medidas de prevenção que se podem, e devem, tomar para
+    evitar ser vítima das diferentes técnicas de dissimulação, e de investidas
+    mal intencionadas, evitando assim as suas repercussões.
+\end{abstract}
+
+\section{Introdução}
+
+Os ataques cibernéticos sempre foram um dos perigos desde os pri\-mór\-di\-os da
+In\-ter\-net. To\-da\-via os mesmos têm aumentado desde a pandemia do
+COVID-19\,\cite{10019186}. Desde ataques utilizando \textit{malware}, passando
+por estratégias complexas de sobrecarga de serviços levando-os à sua
+indisponibilidade até criativas técnicas de engenharia social que levam à
+dissimulação de entidades ou serviços, todos nós fomos de uma maneira ou outra
+vítimas.
+
+Neste trabalho com o tema de \textit{“Networking and Security”}, contudo iremos
+aprofundar e focar mais no subtema de ataques e defesas dos ataques
+cibernéticos. Falando ainda da associação com a pandemia, podemos então ter em
+atenção que a rápida propagação do COVID-19 muitos trabalhos tiveram de ser
+exportados para meio \textit{online}, muitos deles não estando preparados para
+tal mudança. Devida a repentina mudança e falta de preparo para tais mudanças,
+houve uma maior facilidade para os ataques cibernéticos dos quais foram precisas
+tomar medidas de segurança, e será nesses pontos que nos iremos focar no
+trabalho aqui redigido. Para este trabalho usaremos fontes de pesquisa como a
+Internet e alguns \textit{blogs} proporcionados pela docente da disciplina. 
+
+\section{Ataques}
+
+Como já foi dito anteriormente neste trabalho iremos falar de ataques
+cibernéticos e a sua segurança, iremos então por começar por abordar os tipos de
+ataques existentes, em seguida seguiremos com uma explicação do que são e os
+seus efeitos. Começaremos então por:
+\begin{itemize}
+    \item Malware;
+    \item DoS \& DDoS;
+    \item Phishing;
+    \item Ataques de injeção SQL;
+    \item Scripting entre sites (XSS);
+    \item Botnets;
+    \item Ransomware.
+\end{itemize}
+\subsection{Malware}
+
+O \textit{Malware} é conhecido desta forma, uma vez que é um \textit{software} mal-in\-ten\-ci\-o\-na\-do,
+daí tem a origem do nome como “mal”. O mesmo infeta um computador, alterando
+assim a sua funcionalidade normal, destrói dados ou pode até ser usado para
+inspecionar, tem ainda a capacidade de se espalhar pela rede do utilizador. Vários
+dos outros tipos de ataques cibernéticos podem envolver alguma forma de \textit{malware},
+podemos incluir nesses ataques: \textit{phishing}, \textit{ransomware}, injeção SQL,
+ \textit{XSS}, (, etc.). Podemos assim ter a noção que os \textit{malwares} tem uma vasta
+ramificação no mundo dos ataques, sendo assim muito fácil a sua propagação e até
+a sua deteção. Diferente de outros tipos de ataques, os ataques por \textit{malware}
+implicam a instalação de um software, sendo assim o mesmo depende de uma ação do
+utilizador, sendo assim necessária atenção antes de clicar em links, abrir anexos
+ou qualquer outro tipo de suspeita na instalação de algum \textit{software}.
+
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.4]{8rGS4D}
+    \caption{Malware e algumas das suas ramificações.}
+    \label{fig:1:malware}
+\end{figure}
+
+Como podemos analisar na Fig. \ref{fig:1:malware} é possível a verificação de
+muitos tipos e ramificações dos \textit{malwares}, ficando ainda muitas delas fora desta
+figura.
+
+\subsection{DoS ou DDoS}
+
+
+DoS ou DDoS  são as respetivas siglas para \textit{denial-of-service} e
+\textit{distributed denial-of-service}, ambos muito parecidos apenas com algumas
+diferenças cruciais para a sua distinsão. O DoS tem como objetivo sobrecarregar
+os recursos de um sistema de maneira que o mesmo não consiga responder às
+solicitações pedidas, já o DDoS é semelhante, pois tem o mesmo propósito, contudo
+é iniciado por uma vasta quantidade de máquinas \textit{host} infetadas por \textit{malware}
+controladas pelo invasor, com o mesmo objetivo. Nos ataques DoS, o site
+destinado é então solicitado enumeras vezes, fazendo assim com que os recursos
+limitados sejam consumidos por todas as respostas, fazendo assim com que o site
+seja impossibilitado de responder aos utilizadores, podendo até causar por vezes o
+desligamento completo do site. Os ataques de DDoS é um ataque de DoS sendo assim
+tem basicamente o mesmo efeito, podendo apenas ser mais forte e com mais
+reciprocidades, pois o mesmo e feito através de mais máquina, podendo assim
+durar mais tempo. Estes ataques são muitas vezes usados pelo atacante, para que
+o mesmo obtenha acesso ou aumente o seu acesso a um determinado sistema. Pode
+\begin{figure}
+    \centering
+    \includegraphics [scale=1.2]{tpdXal}
+    \caption{Uma figura representativa de um ataque DoS e um DDoS..}
+    \label{Fig_DoS}
+\end{figure}
+também ser usado para criar vulnerabilidade para outro tipo de ataque devido ao
+sistema após um ataque ter muitas vezes de ficar \textit{offline}, abrindo assim
+vulnerabilidade a outros tipos de ataques.
+
+
+
+Graças à Fig. \ref{Fig_DoS} é então possível a visualização gráfica da diferença de um
+ataque de DoS, sendo este representado à esquerda, e um ataque DDoS, representado
+à direita. Podemos então analisar a diferença, pois o ataque a direita apenas
+apresenta um dispositivo, enquanto o da direita apresenta um vasto número de
+aparelhos a atacar o mesmo alvo.
+
+
+\subsection{Phishing}
+
+
+Os ataques \textit{Phishing} tem ocorrência quando alguém com más intenções
+envia e-mails, esses e-mails camuflados parecendo assim que são de fontes
+confiáveis e credíveis, com o objetivo de obter informações importantes e
+confiáveis do alvo. Tem então esse nome, pois o autor faz assim a função de
+“pescador”, utilizando o e-mail como uma “isca” para que o alvo seja induzido a
+clicar. Esse ataque pode ser realizado através do autor enviar um link de um
+site, levando assim o alvo a baixar um \textit{malware}, ou um falso login
+fazendo assim o alvo dar ao autor informações importantes e privadas. O alvo
+pode muitas vezes não perceber que foi comprometido até receber notificações com
+atividade suspeita nos seus dispositivos ou até nas suas contas.
+\begin{figure}
+    \centering
+    \includegraphics [scale=1.2]{b8u8QN}
+    \caption{Procedimentos de um ataque por Phishing.}
+    \label{Fig_Phishing}
+\end{figure}
+Como é possível observar na Fig. \ref{Fig_Phishing}, o ataque tem início quando o atacante
+manda um e-mail à vítima. Logo após a vítima abrir o e-mail e ser redirecionado
+para um falso \textit{website}, ela irá colocar as suas informações nele, as quais serão
+direcionadas para o atacante que poderá iniciar sessão no verdadeiro \textit{website}.
+
+% \subsection{Injeção de SQL}
+
+% \begin{figure}
+%     \centering
+%     \includegraphics [scale=0.5]{8SdsuM}
+%     \caption{Processos de um ataque de Injeção de SQL.}
+%     \label{Fig_SQL}
+% \end{figure}
+
+% O ataque por injeção de SQL é então uma maneira das pessoas se aproveitarem de
+% sites que possuem um vasto banco de dados, com informações pessoais sejam elas
+% passwords ou logins. Se o ataque for bem-sucedido pode gerar enumeras
+% consequências sejam elas, modificação ou exclusão de dados pessoais, ou até a
+% divulgação de informações confidenciais, causando assim um grande perigo.
+
+\subsection{XSS}
+
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.3]{A9v0TO}
+    \caption{Exemplo de um \textit{pop-up} ou \textit{script}.}
+    \label{Fig_XSS_1}
+\end{figure}  
+
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.5]{Alert2}
+    \caption{Exemplo de um \textit{pop-up} ou \textit{script}.}
+    \label{Fig_XSS_2}
+\end{figure}  
+
+O \textit{XSS} ou também conhecido por Script entre Sites e provavelmente o método mais
+conhecido e menos nocivo de ataque cibernético, tem como a sua utilização o
+atacante colocar conteúdo clicável em sites redirecionando assim para outro
+website, devido à vítima já ter feito login no seu navegador será então,
+transportado para o outro website, resultando assim numa ação não intencional
+tomada pela vítima. Alguns sintomas de um ataque \textit{XSS} pode ser a alteração de
+parâmetros de uma transferência bancária, através de uma aplicação bancária
+online, na substituição é possível a troca do destinatário do envio pelo
+invasor, ou até por vezes o valor da transferência.
+
+
+Nas Fig.\ref{Fig_XSS_1} e Fig.\ref{Fig_XSS_2} é possível a visualização de dois
+\textit{pop-up}, no primeiro é visível uma falsa mensagem de uma recompensa de um
+Iphone 14, para algumas pessoas pode ser bastante percetível que é falsa, mas
+aos olhos dos que tem menos conhecimento a mesma pode parecer bastante
+verdadeira. Já na seguinte imagem podemos ver mais um \textit{pop-up} este mascarado de
+sistema de deteção de atividade suspeita no sistema operativo macOS, como é
+notável onde diz \textit{Suspicious Activity Might Have been Detected}.
+
+\subsection{Botnets}
+
+As \textit{Botnets} são então \textit{robots} por isso o início do nome \textit{Bot}, que têm como
+principal função usar os \textit{robots} para automatizar o roubo de dados tornando
+assim um processo mais rápido e fácil para obter dados ou informações de difícil
+acesso. Tem 3 passos para funcionar o 1.º sendo preparar e expor, preparando
+assim o utilizador para uma eventual vulnerabilidade fazendo assim a exposição a um
+\textit{malware}; 2.º passo é o passo de infeção, o dispositivo já foi infetado e a
+qualquer momento pode assumir o controlo; 3.º passo é a ativação, os invasores
+mobilizam então dispositivos infetados de maneira a realizar ataques. Com este
+tipo de ataques, o autor do mesmo pode ter várias intenções, sendo as principais
+roubo financeiro, roubo de informações de maneira a acessar contas
+confidenciais, sabotagem de serviços tirando assim serviços e sites do ar,
+golpes de criptomoedas (com o aumento das criptomoedas este golpe tem vindo a
+aumentar cada vez mais devido ao seu alto valor), o atacante pode usar o poder de
+processamento do utilizador para minerar criptomoedas e também há a possibilidade
+de venda de acesso a outros criminosos.
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.3]{hxcgsJ}
+    \caption{Ataque de uma Botnet.}
+    \label{Fig_BotNet}
+\end{figure}
+
+Na Fig. \ref{Fig_BotNet} temos então um ataque de \textit{Botnet} de forma cartunesca, neste ataque
+podemos ver que um aparelho infetado pode assim continuar a infetar e a espalhar
+o vírus através de outros aparelhos, vemos então o centro da infeção
+e todos os outros aparelhos foram infetados a partir dele.
+
+
+\subsection{Ransomware}
+
+O \textit{Ransomware}, é um tipo de \textit{Malware} onde o sistema operativo da vítima é
+mantido como refém até que seja paga a coima pedida pelo criador do \textit{malware}.
+Após o pagamento da coima será então dado um segmento de instruções de maneira
+que o \textit{Ransomware} seja eliminado do dispositivo. O nome \textit{Ransomware} é então
+aplicado, pois é necessário um “resgate” à vítima. Neste ataque, o utilizador baixa o \textit{Ransomware}, após a sua
+instalação o este  "criptograda" o ambiente de trabalho do seu alvo, assim
+como também os seus ficheiros, negando assim o acesso ao computador ou até a um
+servidor. Frequentemente, é possível voltar a obter a área de trabalho de volta
+após o pagamento de uma coima proposta pelo dono do vírus, sendo esse valor
+muitas das vezes quantidades elevadas e absurdas.
+
+\begin{figure}
+    \centering
+    \includegraphics [scale=0.3]{B8VJaS}
+    \caption{Exemplo de um Ransomware "Wanna Cry".}
+    \label{Fig_Ransomware}
+\end{figure}
+
+Como é possível na visualização da Fig. \ref{Fig_Ransomware}, podemos observar um \textit{Ransomware} dos
+mais conhecidos (\textit{WannaCry}), após a encriptação dos dados ele coloca uma contagem
+em que os ficheiros serão perdidos se não for efetuado o pagamento. É possível
+ainda a visualização na parte inferior, as informações do pagamento como o valor
+e o local onde deve ser enviado o dinheiro.
+% \section{MANETs}
+ 
+% Uma rede adhoc mobile (MANETs) é uma rede sem fios e móvel, conhecida pela sua
+% praticidade e facilidade de ser implementada. Em contrapartida, a ausência de
+% infraestruturas, como pontos de acesso ou estações-base , e também as suas
+% limitações das técnicas atuais, torna esta rede muito vulnerável a ataques.
+% Começando por abordar as limitações das técnicas atuais, primeiramente, os
+% mecanismos de segurança propostos recentemente são projetados para apenas
+% defender a rede contra ataques conhecidos. Contudo, esperam se que surjam cada
+% vez mais novos ataques que explorem as vulnerabilidades deste tipo de rede.Posto
+% isto, não há uma solução completa para este tipo de ataques, tendo
+% consecutivamente de haver um esforço crescente para combater este ponto fraco da
+% rede. Por último, cada mecanismo de segurança que é adicionado à rede acrescenta
+% overhead e complexidade. Com isto, a limitação de recursos da MANET impede que
+% sejam ativados todos os recursos de segurança simultaneamente, o que a torna
+% mais vulnerável a ataques. As soluções apresentadas para este tipo de problemas
+% são eficientes.OS requisitos de segurança são dependentes das aplicações e dos
+% ambientes onde este tipo de redes vão ser utilizadas. Por exemplo, as MANETs
+% tanto podem ser utilizadas para promover conexões de curto alcance em
+% estabelecimentos comerciais, como também podem ser utilizadas em serviços
+% militares de alto desempenho. Enquanto que as aplicações militares vao exigir um
+% elevado nível de segurança, outras aplicações requerem níveis de segurança mais
+% simples.  
+
+\section{Defesas}
+
+Seguidamente iremos falar dos tipos de defesas, em ordem a combater cada um dos
+ataques referidos anteriormente, iremos abordar cada defesa explicando assim,
+como e que ela funciona e como deveremos prevenir-nos para inibir os ataques
+cibernéticos.
+
+\subsection{Malware, ransomware, Botnets e phising}
+Devemos certificar que fazemos downloads de sites confiáveis. Não clicar em
+links estranhos. Atualizar o software regularmente para minimizar as
+vulnerabilidades do sistema. Fazer backups regulares (um disco externo, uma
+cloud (etc.)). Usar um antivírus confiável. Usar uma autenticação de dois
+fatores(2FA). Desconfiar de e-mails ou SMS não solicitadas (e-mails bancários,
+SMS sobre encomendas feitas) e não abrir os anexos desses e-mails ou SMS.
+
+\subsection{DDoS/DoS} Usar uma firewall robusta e IDS's. Um IDS é um sistema de
+deteção de atividade suspeita, este pode detetar padrões de tráfego que indicam
+um ataque e de seguida alertar o utilizador. Uma firewall bloqueia tráfego
+suspeito antes de atingir o servidor. Limitar as taxas de tráfego que um único
+\textit{ip} possa fazer, usar serviços de mitigação de DDoS
+(\textit{Cloudflare}). 
+
+\subsection{XSS} Utilizar uma extensão para bloquear os \textit{pop-ups}.
+
+% \subsection{SQL injection} Utilizar ferramentas de deteção de vulnerabilidades
+% (\textit{SQLMap, Acunetix}). Garantir que cada utilizador apenas tenha acesso ao
+% que é necessário para desempenhar as operações que precisa (princípio do menor
+% privilégio). Implementar \textit{(Rate Limiting)}. Ter o software na atualização
+% mais recente.
+
+
+
+
+
+
+
+
+
+\section{Consequências dos Ataques Cibernéticos}
+
+Após falarmos dos ataques e como nos defendermos deles, iremos então falar de 
+algumas das consequências e como sabem, os ataques cibernéticos trazem bastantes consequências nas
+mais variadas áreas das vítimas dos mesmos. Neste trabalho iremos abordar
+algumas dessas consequências sendo elas:
+
+\subsection{Impactos económicos}
+
+Os ataques cibernéticos têm um impacto bastante negativo na economia global tanto de forma direta como 
+de forma indireta. Falando de uma forma mais direta, as empresas sofrem perdas financeiras imediatas
+com o roubo de informações e dados, interrupção de serviços e pedidos de resgate em caso de \textit{ransomware}.
+Além disso há também custos indiretamente, como a necessidade de investimentos em reforçar a segurança,
+em processos legais e também a perda de investidores e clientes.
+
+\subsection{Danos na reputação}
+
+Uma das consequências mais devastadoras para as organizações que so\-frem
+a\-ta\-ques ci\-ber\-né\-ti\-cos é o impacto na sua reputação. Quando os dados
+confidenciais de clientes são comprometidos, a confiança do público na empresa é
+severamente abalada, o que requer um longo processo para reparar os danos
+causados nesse sentido. Um grande exemplo disso é a empresa Yahoo, que foi uma
+organização que após sofrer uma violação nos seus dados sofreu danos
+significativos na sua imagem.
+
+\subsection{Implicações geopolíticas}
+
+Ataques cibernéticos efetuados por estados-nação têm aumentado a tensão entre
+países, resultando num novo tipo de “guerra fria” digital. Esses ataques
+consistem em, por exemplo, ações de espionagem, sabotagem entre países e
+interferência em sistemas eleitorais. As res\-pos\-tas a estes ataques muitas vezes
+envolvem sanções económicas, represálias cibernéticas e podendo até mesmo chegar
+a ações militares, gerando um ciclo de escalada de tensões entre os países.
+
+\subsection{Consequências Legais e Regulatórias}
+
+Devido à cada vez maior frequência de ataques cibernéticos, os governos em todo o mundo estão cada vez mais rigorosos 
+em exigir que as empresas protejam os dados dos seus clientes. O exemplo de uma lei criada é a GPDR (Regulamento Geral 
+de Proteção de Dados), onde os países da União Europeia impõem multas pesadas as empresas que falham em proteger os 
+dados dos seus clientes devidamente. Além de perdas financeiras resultantes de violações, as empresas enfrentam 
+também processos judiciais, o que aumenta o impacto financeiro e reputacional destes tipos de ataques. 
+
+\section{Conclusão}
+Em suma este trabalho deu para obtermos e aprofundarmos os nossos conhecimentos
+sobre alguns dos diferentes tipos de vulnerabilidade e perigos da constante
+ligação à Internet, a forma a qual estamos expostos e vulneráveis. Seguimos
+também por aprofundar o nosso conhecimento e a dar a conhecer maneiras como nos
+devemos e podemos proteger. Por último seguimos o raciocínio de maneira a
+mostrar as consequências dos ataques se não a devida atenção e proteção aos
+ataques mencionados.
+
+
+
+
+
+%UNCOMMENT se necess�rio
+%De acordo com o ilustrado na Figura~\ref{fig:controller}
+%% Exemplo para inser��o de uma figura
+%\begin{figure}
+%\begin{center}
+%\includegraphics[scale=0.40]{figura.pdf} 
+%\end{center}
+%\caption{\label{fig:controller}Architecture of the unified QoS metric fuzzy controller.}
+%\end{figure} 
+
+% According to Table~\ref{tab:TabelaExemplo}...
+
+% Exemplo de uma tabela com duas colunas
+% \begin{figure}
+% \centering
+% \begin{tabular}{|c|c|}\hline
+% (a) Delay and jiiter & (b) Delay and loss \\ \hline
+
+% (c) Delay and throughput & (d) Jitter and loss \\ \hline
+
+% (e) Jitter and throughput & (f) Loss and throughput \\ \hline
+% \end{tabular}
+% \caption{\label{tab:TabelaExemplo}Tabela exemplo.}
+% \end{figure}
+
+%\section{Simulation Scenario}
+
+
+%UNCOMMENT para a bibliografia 
+%% ficheirodebibliografia.bib
+%\bibliography{ficheirodebibliografia}
+
+
+% \bibliographystyle{plain}
+\bibliography{bibliografia}
+
+% %ou inserir directamente os v�rios \bibitem 
+% \begin{thebibliography}{1}
+% \bibitem{Zadeh65}
+% Zadeh, L.:
+% \newblock {Fuzzy sets} (1965)
+
+% \bibitem{Nguyen99}
+% Nguyen, H., Walker, E.:
+% \newblock {First course in fuzzy logic}.
+% \newblock {Boca Raton: Chapman and Hall/CRC Press} (1999)
+% \end{thebibliography}
+\end{document}
+
+
+
+
+%citação Fig 1 https://pt.linkedin.com/pulse/descomplicando-termos-malware-x-v%C3%ADrus-colodro-junior
+%citação Fig 2 https://www.naumanbodla.com/difference-between-dos-and-ddos-attacks/
+%citação Fig 3 https://zinduaschool.com/cyber-security-awareness-how-to-be-safe-online/
+%citação Fig 4 https://pt.linkedin.com/pulse/sql-injection-heitor-henrique-hernandez-matos-v59ae
+%citação Fig 5 https://www.pcrisk.pt/guias-de-remocao/12024-apple-iphone-14-winner-pop-up-scam
+%citacao Fig 6 https://discussions.apple.com/thread/6856017?sortBy=rank esta n pus no trabalho
+%citacao Fig 7 https://www.kaspersky.com/blog/botnet/1742/
+%citacao FIg 8 https://fptshop.com.vn/tin-tuc/tin-moi/nong-da-phat-hien-them-4-bien-the-moi-cua-wannacry-53864
